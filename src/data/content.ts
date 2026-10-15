@@ -59,7 +59,7 @@ export const contact = {
   github: 'https://github.com/collins-geodev',
   githubLabel: 'github.com/collins-geodev',
   githubUser: 'collins-geodev',
-  resume: 'resume/Collins_Anyanwu_Senior_Geodatabase_GIS_Engineer_CV.pdf',
+  resume: 'resume/Collins_Anyanwu_CV.pdf',
 }
 
 /* ------------------------------------------------------------------ */
