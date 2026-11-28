@@ -29,7 +29,7 @@ export function About() {
             <p className="relative text-lg leading-relaxed text-slate-300">{profile.summary}</p>
 
             <div className="relative mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex items-start gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4">
+              <div className="flex items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-cyan/10 text-brand-cyan">
                   <GraduationCap className="h-5 w-5" />
                 </span>
@@ -40,7 +40,7 @@ export function About() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4">
+              <div className="flex items-start gap-3 rounded-2xl border border-line bg-white/[0.02] p-4">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-violet/10 text-brand-violet">
                   <Compass className="h-5 w-5" />
                 </span>
@@ -65,7 +65,7 @@ export function About() {
                 <motion.div
                   key={c.label}
                   variants={staggerItem}
-                  className="group flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-4 py-3 transition-colors hover:border-brand-cyan/30 hover:bg-white/[0.04]"
+                  className="group flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] px-4 py-3 transition-colors hover:border-brand-cyan/30 hover:bg-white/[0.04]"
                 >
                   <c.icon className="h-5 w-5 shrink-0 text-brand-teal transition-transform group-hover:scale-110" />
                   <span className="text-sm font-medium text-slate-300">{c.label}</span>
@@ -84,7 +84,7 @@ export function About() {
             <motion.div
               key={s.label}
               variants={staggerItem}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center transition-colors hover:border-brand-cyan/40"
+              className="group relative overflow-hidden rounded-2xl border border-line bg-white/[0.03] p-5 text-center transition-colors hover:border-brand-cyan/40"
             >
               <div className="pointer-events-none absolute inset-x-0 -top-8 h-16 bg-brand-cyan/10 blur-2xl opacity-0 transition-opacity group-hover:opacity-100" />
               <s.icon className="mx-auto h-6 w-6 text-brand-cyan" />

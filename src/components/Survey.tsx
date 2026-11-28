@@ -4,6 +4,7 @@ import { survey } from '../data/content'
 import { SectionHeading } from './ui/SectionHeading'
 import { Reveal } from './ui/Reveal'
 import { BrowserChrome } from './ui/DashboardPreview'
+import { useTheme } from '../hooks/useTheme'
 
 /** Full form, for the "open in a new tab" links. */
 const formUrl = `https://survey123.arcgis.com/share/${survey.itemId}`
@@ -17,10 +18,11 @@ interface WebFormMessage {
 
 const loadedEvents = ['survey123:webform:formLoaded', 'survey123:onFormLoaded']
 
-/** ink-900 -- the tone the form's page background is recoloured to. */
-const FORM_BG = '#080d1a'
+/** The tone the form's page background is recoloured to, per theme (Pipwise --bg). */
+const FORM_BG = { dark: '#000000', light: '#ffffff' } as const
 export function Survey() {
   const frameRef = useRef<HTMLIFrameElement>(null)
+  const { theme } = useTheme()
   const [height, setHeight] = useState<number | null>(null)
   const [loaded, setLoaded] = useState(false)
 
@@ -61,7 +63,7 @@ export function Survey() {
         />
 
         <Reveal className="mt-12">
-          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.02] p-5 transition-colors hover:border-brand-emerald/40 sm:p-7 lg:grid-cols-2 lg:gap-12 lg:p-9">
+          <div className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-line bg-white/[0.02] p-5 transition-colors hover:border-brand-emerald/40 sm:p-7 lg:grid-cols-2 lg:gap-12 lg:p-9">
             {/* Live form */}
             <div>
               <BrowserChrome
@@ -71,7 +73,7 @@ export function Survey() {
                 bodyStyle={{
                   ...(height ? { height } : { height: 'clamp(300px, 36vh, 400px)' }),
                   // The colour the form's white page is mapped onto (see below).
-                  background: FORM_BG,
+                  background: FORM_BG[theme],
                   // Keep the blend below confined to this box, so it cannot pick
                   // up the page's background gradients.
                   isolation: 'isolate',
@@ -112,10 +114,15 @@ export function Survey() {
                   src={embedUrl}
                   onLoad={() => setLoaded(true)}
                   className="absolute inset-0 h-full w-full border-0"
-                  style={{
-                    filter: 'invert(1) hue-rotate(180deg) brightness(1.75) saturate(1.15)',
-                    mixBlendMode: 'screen',
-                  }}
+                  style={
+                    // Light theme shows the form as Survey123 ships it.
+                    theme === 'dark'
+                      ? {
+                          filter: 'invert(1) hue-rotate(180deg) brightness(1.75) saturate(1.15)',
+                          mixBlendMode: 'screen',
+                        }
+                      : undefined
+                  }
                   allow="geolocation https://survey123.arcgis.com; camera https://survey123.arcgis.com; microphone https://survey123.arcgis.com; storage-access https://survey123.arcgis.com"
                 />
 
@@ -156,7 +163,7 @@ export function Survey() {
                 {survey.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-center"
+                    className="rounded-xl border border-line bg-white/[0.03] px-3 py-2.5 text-center"
                   >
                     <div className="font-display text-base font-bold text-white">{m.value}</div>
                     <div className="text-[11px] text-slate-400">{m.label}</div>

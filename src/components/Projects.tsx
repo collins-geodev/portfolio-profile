@@ -35,7 +35,7 @@ function FeaturedShowcase({ project, index }: { project: Project; index: number 
   return (
     <Reveal className="group relative">
       <div
-        className={`grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.02] p-5 sm:p-7 lg:grid-cols-2 lg:gap-12 lg:p-9 ${accentBorder[project.accent]} transition-colors`}
+        className={`grid grid-cols-1 items-center gap-8 rounded-3xl border border-line bg-white/[0.02] p-5 sm:p-7 lg:grid-cols-2 lg:gap-12 lg:p-9 ${accentBorder[project.accent]} transition-colors`}
       >
         {/* Preview */}
         <div className={`perspective ${reversed ? 'lg:order-2' : ''}`}>
@@ -68,7 +68,7 @@ function FeaturedShowcase({ project, index }: { project: Project; index: number 
           {project.metrics && (
             <div className="mt-5 grid grid-cols-3 gap-3">
               {project.metrics.map((m) => (
-                <div key={m.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-center">
+                <div key={m.label} className="rounded-xl border border-line bg-white/[0.03] px-3 py-2.5 text-center">
                   <div className="font-display text-base font-bold text-white">{m.value}</div>
                   <div className="text-[11px] text-slate-400">{m.label}</div>
                 </div>
@@ -138,9 +138,9 @@ const ProjectCard = forwardRef<HTMLElement, { project: Project }>(({ project }, 
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.94 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:shadow-card ${accentBorder[project.accent]}`}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:shadow-card ${accentBorder[project.accent]}`}
     >
-      <div className="relative border-b border-white/10 p-3">
+      <div className="relative border-b border-line p-3">
         <div className="aspect-[16/9] overflow-hidden rounded-lg">
           <div className="h-full w-full bg-gradient-to-br from-ink-900 to-ink-950 p-3">
             <DashboardPreview kind={project.preview} accent={project.accent} />
@@ -156,7 +156,7 @@ const ProjectCard = forwardRef<HTMLElement, { project: Project }>(({ project }, 
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={`rounded-lg border border-white/10 p-1.5 text-slate-400 transition-colors hover:text-white ${accentBorder[project.accent]}`}
+                className={`rounded-lg border border-line p-1.5 text-slate-400 transition-colors hover:text-white ${accentBorder[project.accent]}`}
                 aria-label={`View ${project.title} source code on GitHub`}
               >
                 <Github className="h-4 w-4" />
@@ -167,7 +167,7 @@ const ProjectCard = forwardRef<HTMLElement, { project: Project }>(({ project }, 
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={`rounded-lg border border-white/10 p-1.5 text-slate-400 transition-colors hover:text-white ${accentBorder[project.accent]}`}
+                className={`rounded-lg border border-line p-1.5 text-slate-400 transition-colors hover:text-white ${accentBorder[project.accent]}`}
                 aria-label={`Open ${project.title} live app`}
               >
                 <ExternalLink className="h-4 w-4" />
@@ -237,14 +237,14 @@ export function Projects() {
                   onClick={() => setFilter(f)}
                   className={`relative rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                     filter === f
-                      ? 'border-transparent text-ink-950'
-                      : 'border-white/10 text-slate-400 hover:border-brand-cyan/40 hover:text-white'
+                      ? 'border-transparent text-accent-contrast'
+                      : 'border-line text-slate-400 hover:bg-white/[0.114] hover:text-white'
                   }`}
                 >
                   {filter === f && (
                     <motion.span
                       layoutId="filter-pill"
-                      className="absolute inset-0 rounded-full bg-brand-gradient"
+                      className="absolute inset-0 rounded-full bg-accent"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}

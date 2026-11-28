@@ -4,9 +4,8 @@ import { useEffect, useRef } from 'react'
 export function AuroraBackground({ className = '' }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
-      <div className="absolute -left-32 top-0 h-[38rem] w-[38rem] rounded-full bg-brand-cyan/20 blur-[120px] animate-aurora" />
-      <div className="absolute right-[-10rem] top-24 h-[34rem] w-[34rem] rounded-full bg-brand-violet/20 blur-[130px] animate-aurora [animation-delay:-6s]" />
-      <div className="absolute bottom-[-12rem] left-1/3 h-[32rem] w-[32rem] rounded-full bg-brand-emerald/15 blur-[130px] animate-aurora [animation-delay:-12s]" />
+      <div className="absolute -left-32 top-0 h-[38rem] w-[38rem] rounded-full bg-brand-cyan/15 blur-[120px] animate-aurora" />
+      <div className="absolute right-[-10rem] top-24 h-[34rem] w-[34rem] rounded-full bg-brand-violet/15 blur-[130px] animate-aurora [animation-delay:-6s]" />
     </div>
   )
 }
@@ -72,6 +71,8 @@ export function ParticleField({ className = '' }: { className?: string }) {
     }
 
     const draw = () => {
+      // Follow the theme's link colour (a "r g b" triplet), so light mode works too.
+      const link = getComputedStyle(document.documentElement).getPropertyValue('--c-link').trim() || '82 151 255'
       ctx.clearRect(0, 0, width, height)
       for (const n of nodes) {
         n.x += n.vx
@@ -89,7 +90,7 @@ export function ParticleField({ className = '' }: { className?: string }) {
 
         ctx.beginPath()
         ctx.arc(n.x, n.y, 1.5, 0, Math.PI * 2)
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.75)'
+        ctx.fillStyle = `rgb(${link} / 0.75)`
         ctx.fill()
       }
 
@@ -102,7 +103,7 @@ export function ParticleField({ className = '' }: { className?: string }) {
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
-            ctx.strokeStyle = `rgba(45, 212, 191, ${0.14 * (1 - d / 128)})`
+            ctx.strokeStyle = `rgb(${link} / ${0.18 * (1 - d / 128)})`
             ctx.lineWidth = 1
             ctx.stroke()
           }

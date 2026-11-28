@@ -5,13 +5,13 @@ export function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
-    <footer className="relative border-t border-white/10 bg-ink-950">
+    <footer className="relative border-t border-line bg-ink-950">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent" />
       <div className="container-max px-5 py-14 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <a href="#home" className="flex items-center gap-2.5">
-              <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-ink-850 font-display text-lg font-bold">
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-ink-850 font-display text-lg font-bold">
                 <span className="text-gradient">CA</span>
               </span>
               <span className="font-display text-base font-semibold text-white">
@@ -34,7 +34,7 @@ export function Footer() {
                   target={s.href.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
                   aria-label={s.label}
-                  className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 transition-all hover:-translate-y-0.5 hover:border-brand-cyan/40 hover:text-brand-cyan"
+                  className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white/[0.03] text-slate-400 transition-all hover:-translate-y-0.5 hover:border-brand-cyan/40 hover:text-brand-cyan"
                 >
                   <s.icon className="h-5 w-5" />
                 </a>
@@ -78,14 +78,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
           <p className="text-xs text-slate-500">
             © 2026 {profile.name}. Built with React, TypeScript, Tailwind &amp; Framer Motion.
           </p>
           <button
             type="button"
             onClick={scrollTop}
-            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-brand-cyan/40 hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:border-brand-cyan/40 hover:text-white"
           >
             Back to top
             <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />

@@ -38,7 +38,7 @@ export function Experience() {
             {experience.map((role, i) => (
               <Reveal key={`${role.company}-${role.period}`} delay={i * 0.04} className="relative pl-12 sm:pl-16">
                 {/* node */}
-                <span className="absolute left-0 top-1 grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-ink-850 sm:h-10 sm:w-10">
+                <span className="absolute left-0 top-1 grid h-8 w-8 place-items-center rounded-full border border-line bg-ink-850 sm:h-10 sm:w-10">
                   <span
                     className={`grid h-full w-full place-items-center rounded-full ${
                       role.current ? 'bg-brand-cyan/15 text-brand-cyan' : 'text-slate-400'
@@ -70,7 +70,7 @@ export function Experience() {
                       className={`inline-flex w-fit shrink-0 items-center rounded-full border px-3 py-1 text-xs font-medium ${
                         role.current
                           ? 'border-brand-emerald/30 bg-brand-emerald/10 text-brand-emerald'
-                          : 'border-white/10 bg-white/[0.03] text-slate-400'
+                          : 'border-line bg-white/[0.03] text-slate-400'
                       }`}
                     >
                       {role.period}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { Menu, X, FileText } from 'lucide-react'
+import { Menu, X, FileText, Moon, Sun } from 'lucide-react'
 import { navLinks, contact, profile } from '../data/content'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useTheme } from '../hooks/useTheme'
 
 const sectionIds = navLinks.map((l) => l.href.replace('#', ''))
 
@@ -10,6 +11,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const active = useActiveSection(sectionIds)
+  const { theme, toggle } = useTheme()
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 })
 
@@ -30,7 +32,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? 'border-b border-white/10 bg-ink-950/70 backdrop-blur-xl' : 'bg-transparent'
+        scrolled ? 'border-b border-line bg-ink-950/70 backdrop-blur-xl' : 'bg-transparent'
       }`}
       style={{ height: 'var(--nav-h)' }}
     >
@@ -40,7 +42,7 @@ export function Navbar() {
       />
       <nav className="container-max flex h-full items-center justify-between px-5 sm:px-8 lg:px-12">
         <a href="#home" className="group flex items-center gap-2.5" aria-label="Collins Anyanwu — home">
-          <span className="relative grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-ink-850 font-display text-lg font-bold text-white shadow-inset-line">
+          <span className="relative grid h-10 w-10 place-items-center rounded-xl border border-line bg-ink-850 font-display text-lg font-bold text-white shadow-inset-line">
             <span className="text-gradient">CA</span>
             <span className="absolute inset-0 rounded-xl ring-1 ring-brand-cyan/0 transition group-hover:ring-brand-cyan/40" />
           </span>
@@ -65,7 +67,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full border border-brand-cyan/30 bg-white/[0.05]"
+                    className="absolute inset-0 rounded-full border border-line bg-white/[0.114]"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -76,11 +78,20 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggle}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface/75 text-white hover:bg-white/[0.114]"
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          >
+            {theme === 'dark' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </button>
           <a
             href={contact.resume}
             target="_blank"
             rel="noreferrer"
-            className="btn-primary hidden !px-5 !py-2.5 text-[13px] sm:inline-flex"
+            className="btn-primary hidden !min-h-10 !px-4 text-[13px] sm:inline-flex"
           >
             <FileText className="h-4 w-4" />
             Résumé
@@ -88,7 +99,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white/[0.03] text-white lg:hidden"
             aria-label="Toggle menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -103,7 +114,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="absolute inset-x-0 top-full origin-top border-b border-white/10 bg-ink-950/95 backdrop-blur-xl lg:hidden"
+            className="absolute inset-x-0 top-full origin-top border-b border-line bg-ink-950/95 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col gap-1 px-5 py-5 sm:px-8">
               {navLinks.map((link) => (

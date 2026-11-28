@@ -48,7 +48,7 @@ export function TiltCard({ children, className = '', max = 8, glare = true }: Ti
             background: useTransform(
               [glareX, glareY],
               ([x, y]) =>
-                `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.12), transparent 45%)`,
+                `radial-gradient(circle at ${x} ${y}, rgb(var(--c-fg) / 0.08), transparent 45%)`,
             ),
           }}
         />

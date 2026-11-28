@@ -55,7 +55,7 @@ export function Hero() {
             className="mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl"
           >
             <span className="text-white">{profile.firstName}</span>{' '}
-            <span className="text-gradient animate-gradient-x">{profile.lastName}</span>
+            <span className="text-gradient">{profile.lastName}</span>
           </motion.h1>
 
           <motion.div
@@ -130,8 +130,8 @@ export function Hero() {
         >
           <div className="relative mx-auto aspect-square w-[78%] sm:w-[85%]">
             {/* rotating conic ring */}
-            <div className="absolute -inset-4 rounded-full bg-[conic-gradient(from_0deg,#22d3ee,#2dd4bf,#8b5cf6,#22d3ee)] opacity-40 blur-md animate-spin-slow" />
-            <div className="absolute -inset-1 rounded-full bg-[conic-gradient(from_180deg,#22d3ee,#8b5cf6,#2dd4bf,#22d3ee)] opacity-70 animate-spin-slow [animation-direction:reverse]" />
+            <div className="absolute -inset-4 rounded-full bg-[conic-gradient(from_0deg,rgb(var(--c-link)),rgb(var(--c-purple)),rgb(var(--c-link)))] opacity-40 blur-md animate-spin-slow" />
+            <div className="absolute -inset-1 rounded-full bg-[conic-gradient(from_180deg,rgb(var(--c-link)),rgb(var(--c-purple)),rgb(var(--c-link)))] opacity-70 animate-spin-slow [animation-direction:reverse]" />
             <div className="absolute inset-0 rounded-full bg-ink-900" />
             <img
               src={portrait}
@@ -139,7 +139,7 @@ export function Hero() {
               className="absolute inset-[6px] h-[calc(100%-12px)] w-[calc(100%-12px)] rounded-full object-cover object-center shadow-glow-lg"
               loading="eager"
             />
-            <div className="absolute inset-[6px] rounded-full ring-1 ring-inset ring-white/10" />
+            <div className="absolute inset-[6px] rounded-full ring-1 ring-inset ring-line" />
 
             {/* pulse rings */}
             <span className="absolute inset-0 rounded-full border border-brand-cyan/20 animate-pulse-ring" />
@@ -156,7 +156,7 @@ export function Hero() {
                   initial={{ opacity: 0, scale: 0 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.9 + b.delay, type: 'spring', stiffness: 260, damping: 18 }}
-                  className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-ink-850/90 px-3 py-1 text-xs font-semibold text-white shadow-card backdrop-blur animate-float"
+                  className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line bg-ink-850/90 px-3 py-1 text-xs font-semibold text-white shadow-card backdrop-blur animate-float"
                   style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${b.delay}s` }}
                 >
                   {b.label}
@@ -173,7 +173,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="glass grid grid-cols-2 gap-px overflow-hidden rounded-2xl sm:grid-cols-4 sm:divide-x sm:divide-white/10"
+          className="glass grid grid-cols-2 gap-px overflow-hidden rounded-2xl sm:grid-cols-4 sm:divide-x sm:divide-line"
         >
           {heroStats.map((s) => (
             <div key={s.label} className="flex items-center gap-3 px-5 py-4 sm:px-6">

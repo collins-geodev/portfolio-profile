@@ -24,7 +24,7 @@ export function Education() {
             {education.map((e, i) => (
               <Reveal key={e.degree} delay={i * 0.08}>
                 <div className="glass group flex items-start gap-4 rounded-2xl p-6 transition-colors hover:border-brand-cyan/30">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-cyan to-brand-teal text-ink-950">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-line bg-white/[0.114] text-white">
                     <GraduationCap className="h-6 w-6" />
                   </span>
                   <div>
@@ -64,7 +64,7 @@ export function Education() {
                   <motion.div
                     key={c.name}
                     variants={staggerItem}
-                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-cyan/30"
+                    className="group relative overflow-hidden rounded-2xl border border-line bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-cyan/30"
                   >
                     <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-brand-cyan/10 blur-2xl opacity-0 transition-opacity group-hover:opacity-100" />
                     <div className="relative flex items-center justify-between">

@@ -28,7 +28,7 @@ function BackToTop() {
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
-          className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-ink-850/90 text-brand-cyan shadow-glow backdrop-blur transition-colors hover:border-brand-cyan/50 hover:bg-ink-800"
+          className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-line bg-ink-850/90 text-brand-cyan shadow-glow backdrop-blur transition-colors hover:border-brand-cyan/50 hover:bg-ink-800"
           aria-label="Back to top"
         >
           <ArrowUp className="h-5 w-5" />

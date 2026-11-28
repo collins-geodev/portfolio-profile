@@ -6,9 +6,9 @@ import type { PreviewKind } from '../../data/content'
 /* ----------------------------- primitives ----------------------------- */
 
 const accentHex: Record<string, { a: string; b: string }> = {
-  cyan: { a: '#22d3ee', b: '#38bdf8' },
-  violet: { a: '#8b5cf6', b: '#6366f1' },
-  emerald: { a: '#10b981', b: '#2dd4bf' },
+  cyan: { a: '#5297ff', b: '#2962ff' },
+  violet: { a: '#a747e3', b: '#5297ff' },
+  emerald: { a: '#22ab94', b: '#089981' },
 }
 
 export function BrowserChrome({
@@ -27,14 +27,14 @@ export function BrowserChrome({
 }) {
   const c = accentHex[accent]
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-900 shadow-card">
-      <div className="flex items-center gap-2 border-b border-white/10 bg-ink-850 px-4 py-3">
+    <div className="overflow-hidden rounded-2xl border border-line bg-ink-900 shadow-card">
+      <div className="flex items-center gap-2 border-b border-line bg-ink-850 px-4 py-3">
         <div className="flex gap-1.5">
           <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         </div>
-        <div className="mx-auto flex max-w-[70%] items-center gap-2 truncate rounded-lg border border-white/10 bg-ink-950/70 px-3 py-1">
+        <div className="mx-auto flex max-w-[70%] items-center gap-2 truncate rounded-lg border border-line bg-ink-950/70 px-3 py-1">
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: c.a }} />
           <span className="truncate font-mono text-[11px] text-slate-400">{url}</span>
         </div>
@@ -71,7 +71,7 @@ function Donut({ pct, color }: { pct: number; color: string }) {
   const circ = 2 * Math.PI * r
   return (
     <svg viewBox="0 0 56 56" className="h-16 w-16 -rotate-90">
-      <circle cx="28" cy="28" r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="7" />
+      <circle cx="28" cy="28" r={r} fill="none" stroke="currentColor" strokeOpacity={0.12} strokeWidth="7" />
       <motion.circle
         cx="28"
         cy="28"
@@ -108,10 +108,10 @@ function MiniMap({ accent, dots = 7 }: { accent: 'cyan' | 'violet' | 'emerald'; 
       </defs>
       <rect width="100" height="80" fill={`url(#mm-${accent})`} />
       {[16, 32, 48, 64].map((y) => (
-        <line key={y} x1="0" y1={y} x2="100" y2={y} stroke="rgba(255,255,255,0.06)" strokeWidth="0.4" />
+        <line key={y} x1="0" y1={y} x2="100" y2={y} stroke="currentColor" strokeOpacity={0.08} strokeWidth="0.4" />
       ))}
       {[20, 40, 60, 80].map((x) => (
-        <line key={x} x1={x} y1="0" x2={x} y2="80" stroke="rgba(255,255,255,0.06)" strokeWidth="0.4" />
+        <line key={x} x1={x} y1="0" x2={x} y2="80" stroke="currentColor" strokeOpacity={0.08} strokeWidth="0.4" />
       ))}
       <motion.path
         d="M6 60 L28 44 L46 52 L64 30 L86 38"
@@ -144,7 +144,7 @@ function MiniMap({ accent, dots = 7 }: { accent: 'cyan' | 'violet' | 'emerald'; 
 
 function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-lg border border-white/10 bg-white/[0.03] ${className}`}>{children}</div>
+    <div className={`rounded-lg border border-line bg-white/[0.03] ${className}`}>{children}</div>
   )
 }
 
@@ -200,8 +200,8 @@ function QrPreview() {
           </div>
           {[
             ['PT-1180 · Ikeja', color],
-            ['DT-04821 · Shomolu', '#2dd4bf'],
-            ['DT-07310 · Oshodi', '#8b5cf6'],
+            ['DT-04821 · Shomolu', '#22ab94'],
+            ['DT-07310 · Oshodi', '#a747e3'],
           ].map(([t, c]) => (
             <div key={t} className="flex items-center gap-1.5 py-0.5 text-[10px] text-slate-300">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
@@ -258,14 +258,14 @@ function AssetPreview() {
             <div className="mb-1 text-[9px] text-slate-400">Transformers by BU</div>
             <div className="flex flex-1 items-end gap-1.5">
               {bars.map((h, i) => (
-                <Bar key={i} h={h} delay={i * 0.08} color={i % 2 ? '#8b5cf6' : '#6366f1'} />
+                <Bar key={i} h={h} delay={i * 0.08} color={i % 2 ? '#a747e3' : '#5297ff'} />
               ))}
             </div>
           </Panel>
           <Panel className="flex flex-col items-center justify-center p-2">
             <div className="mb-1 self-start text-[9px] text-slate-400">Metering</div>
             <div className="relative grid place-items-center">
-              <Donut pct={78} color="#8b5cf6" />
+              <Donut pct={78} color="#a747e3" />
               <span className="absolute font-display text-[11px] font-bold text-white">78%</span>
             </div>
           </Panel>
@@ -298,7 +298,7 @@ function IdbPreview() {
           { v: '988', k: 'New' },
         ].map((s, i) => (
           <Panel key={s.k} className="px-2 py-1.5">
-            <div className="font-display text-[12px] font-bold" style={{ color: ['#2dd4bf', '#10b981', '#f59e0b', '#22d3ee'][i] }}>
+            <div className="font-display text-[12px] font-bold" style={{ color: ['--c-link', '--c-good', '--c-warn', '--c-purple'].map((v) => `rgb(var(${v}))`)[i] }}>
               {s.v}
             </div>
             <div className="text-[8px] text-slate-400">{s.k}</div>
@@ -310,7 +310,7 @@ function IdbPreview() {
           <div className="mb-1 text-[9px] text-slate-400">Assets by vendor</div>
           <div className="flex flex-1 items-end gap-2">
             {vendorBars.map((h, i) => (
-              <Bar key={i} h={h} delay={i * 0.09} color={i % 2 ? '#10b981' : '#2dd4bf'} />
+              <Bar key={i} h={h} delay={i * 0.09} color={i % 2 ? '#089981' : '#22ab94'} />
             ))}
           </div>
         </Panel>

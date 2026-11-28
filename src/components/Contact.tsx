@@ -63,7 +63,7 @@ export function Contact() {
   }
 
   const field =
-    'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-brand-cyan/50 focus:outline-none focus:ring-2 focus:ring-brand-cyan/20'
+    'w-full rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-brand-cyan/50 focus:outline-none focus:ring-2 focus:ring-brand-cyan/20'
 
   return (
     <section id="contact" className="section-pad relative overflow-hidden">
@@ -91,7 +91,7 @@ export function Contact() {
                 <Reveal key={c.label} delay={i * 0.05}>
                   <Wrapper
                     {...(c.href ? { href: c.href, target: c.href.startsWith('http') ? '_blank' : undefined, rel: 'noreferrer' } : {})}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-cyan/30"
+                    className="group flex items-center gap-4 rounded-2xl border border-line bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-cyan/30"
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-cyan/10 text-brand-cyan transition-colors group-hover:bg-brand-cyan group-hover:text-ink-950">
                       <c.icon className="h-5 w-5" />

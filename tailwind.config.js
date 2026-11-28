@@ -1,3 +1,16 @@
+const v = (name) => `rgb(var(${name}) / <alpha-value>)`
+
+/* Pipwise's system font stack. */
+const SYSTEM_FONT = [
+  '-apple-system',
+  'BlinkMacSystemFont',
+  '"Trebuchet MS"',
+  '"Segoe UI"',
+  'Roboto',
+  'Ubuntu',
+  'sans-serif',
+]
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -5,43 +18,69 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Pipwise theme -- every colour is a CSS variable (see index.css), so
+        // the whole site follows the light / dark toggle.
+        white: v('--c-fg'),
+        black: v('--c-bg'),
+        fg: v('--c-fg'),
+        muted: v('--c-muted'),
+        line: v('--c-line'),
+        surface: v('--c-surface'),
+        accent: v('--c-accent'),
+        'accent-contrast': v('--c-accent-contrast'),
+        link: v('--c-link'),
+        good: v('--c-good'),
+        bad: v('--c-bad'),
+        warn: v('--c-warn'),
+        slate: {
+          100: v('--c-fg'),
+          200: v('--c-fg'),
+          300: v('--c-muted'),
+          400: v('--c-muted'),
+          500: v('--c-subtle'),
+          600: v('--c-subtle'),
+          700: v('--c-line'),
+        },
+        amber: {
+          300: v('--c-warn'),
+          400: v('--c-warn'),
+          500: v('--c-warn'),
+        },
         ink: {
-          950: '#050810',
-          900: '#080d1a',
-          850: '#0b1222',
-          800: '#0f1830',
-          700: '#16213f',
-          600: '#1e2b4d',
+          950: v('--c-bg'),
+          900: v('--c-bg'),
+          850: v('--c-surface-solid'),
+          800: v('--c-surface-solid'),
+          700: v('--c-surface-3'),
+          600: v('--c-line'),
         },
         brand: {
-          cyan: '#22d3ee',
-          teal: '#2dd4bf',
-          emerald: '#10b981',
-          violet: '#8b5cf6',
-          indigo: '#6366f1',
-          sky: '#38bdf8',
+          cyan: v('--c-link'),
+          sky: v('--c-link'),
+          indigo: v('--c-link'),
+          teal: v('--c-link'),
+          emerald: v('--c-good'),
+          violet: v('--c-purple'),
         },
       },
       fontFamily: {
-        display: ['Sora', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: SYSTEM_FONT,
+        sans: SYSTEM_FONT,
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px -8px rgba(34, 211, 238, 0.35)',
-        'glow-lg': '0 0 80px -12px rgba(34, 211, 238, 0.45)',
-        'glow-violet': '0 0 50px -10px rgba(139, 92, 246, 0.45)',
-        'glow-emerald': '0 0 50px -10px rgba(16, 185, 129, 0.4)',
-        card: '0 20px 50px -20px rgba(0, 0, 0, 0.7)',
-        'inset-line': 'inset 0 1px 0 0 rgba(255,255,255,0.06)',
+        glow: 'var(--shadow)',
+        'glow-lg': 'var(--shadow)',
+        'glow-violet': 'var(--shadow)',
+        'glow-emerald': 'var(--shadow)',
+        card: 'var(--shadow)',
+        'inset-line': 'none',
       },
       backgroundImage: {
         'grid-lines':
-          'linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)',
-        'radial-fade':
-          'radial-gradient(ellipse at center, rgba(34,211,238,0.15), transparent 60%)',
-        'brand-gradient':
-          'linear-gradient(120deg, #22d3ee 0%, #2dd4bf 35%, #8b5cf6 100%)',
+          'linear-gradient(to right, rgb(var(--c-fg) / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--c-fg) / 0.05) 1px, transparent 1px)',
+        'radial-fade': 'radial-gradient(ellipse at center, var(--glow-a), transparent 60%)',
+        'brand-gradient': 'linear-gradient(90deg, rgb(var(--c-link)), rgb(var(--c-link)))',
       },
       keyframes: {
         float: {

@@ -42,7 +42,7 @@ export function Skills() {
             <motion.div
               key={cat.title}
               variants={staggerItem}
-              className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-card ${
+              className={`group relative overflow-hidden rounded-3xl border border-line bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-line hover:shadow-card ${
                 cat.wide ? 'sm:col-span-2 lg:col-span-3' : ''
               }`}
             >
@@ -51,7 +51,7 @@ export function Skills() {
               />
               <div className="relative flex items-center gap-3">
                 <span
-                  className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${cat.accent} text-ink-950 shadow-lg`}
+                  className={`grid h-12 w-12 place-items-center rounded-2xl border border-line bg-white/[0.114] text-white`}
                 >
                   <cat.icon className="h-6 w-6" />
                 </span>
@@ -82,7 +82,7 @@ export function Skills() {
           {[...marqueeTech, ...marqueeTech].map((t, i) => (
             <span
               key={`${t}-${i}`}
-              className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 font-mono text-sm text-slate-400"
+              className="whitespace-nowrap rounded-full border border-line bg-white/[0.03] px-5 py-2 font-mono text-sm text-slate-400"
             >
               {t}
             </span>
